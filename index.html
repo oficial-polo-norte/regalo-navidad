@@ -62,21 +62,37 @@
       pointer-events: none;
     }
 
+    .sello-intro {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      object-fit: cover;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.45));
+      margin-bottom: 14px;
+      animation: flotarSello 3.5s ease-in-out infinite;
+    }
+
+    @keyframes flotarSello {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-5px) rotate(3deg); }
+    }
+
     .etiqueta-top {
       font-size: 0.75rem;
       letter-spacing: 4px;
       text-transform: uppercase;
       color: #f3c65f;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-weight: 700;
     }
 
     .titulo-intro {
       font-family: Georgia, 'Times New Roman', serif;
       font-weight: 700;
-      font-size: clamp(2.4rem, 9vw, 3.5rem);
+      font-size: clamp(2.3rem, 8.8vw, 3.4rem);
       line-height: 1.1;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
       background: linear-gradient(135deg, #ffffff 0%, #ffe299 50%, #d49b27 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -180,6 +196,22 @@
       text-align: center;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
       overflow: hidden;
+    }
+
+    /* Sello oficial en esquina superior derecha del ticket */
+    .sello-ticket {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      mix-blend-mode: screen;
+      opacity: 0.9;
+      transform: rotate(12deg);
+      pointer-events: none;
+      filter: drop-shadow(0 2px 8px rgba(255, 215, 0, 0.4));
     }
 
     /* Efecto de brillo metálico deslizándose */
@@ -336,6 +368,7 @@
 
   <!-- PANTALLA INICIAL -->
   <div id="pantalla-intro">
+    <img src="sello.png" alt="Sello Oficial Polo Norte" class="sello-intro">
     <span class="etiqueta-top">25 de Diciembre</span>
     <h1 class="titulo-intro">Tienes un regalo<br>de Papá Noel</h1>
     <button class="btn-abrir" id="btn-descubrir">
@@ -366,6 +399,8 @@
     </div>
 
     <section class="ticket-vip">
+      <img src="sello.png" alt="Sello Oficial Polo Norte" class="sello-ticket">
+
       <div class="pase-header">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
@@ -408,7 +443,6 @@
   </main>
 
   <script>
-      // 👇 CAMBIÁ ESTE NÚMERO POR TU WHATSAPP (54 + 9 + código de área sin 0 + número sin 15)
     const TELEFONO_REPRESENTANTE = "5492964540619";
 
     const mensajesWhatsApp = {
@@ -425,15 +459,9 @@
 
         const tipo = btn.getAttribute('data-opcion');
         const textoCodificado = encodeURIComponent(mensajesWhatsApp[tipo]);
-        const subdominio = "api.";
-        const dominio = "whatsapp.com";
-        const ruta = "/send";
-        const urlFinal = "https://" + subdominio + dominio + ruta + "?phone=" + TELEFONO_REPRESENTANTE + "&text=" + textoCodificado;
+        const urlFinal = "https://whatsapp.com" + TELEFONO_REPRESENTANTE + "&text=" + textoCodificado;
 
         window.location.href = urlFinal;
-
-
-        window.location.href = urlWhatsApp;
       });
     });
     
