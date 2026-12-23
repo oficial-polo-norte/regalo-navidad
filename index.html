@@ -443,7 +443,7 @@
   </main>
 
   <script>
-    const TELEFONO_REPRESENTANTE = "5492964540619";
+     const TELEFONO_REPRESENTANTE = "5492964540619";
 
     const mensajesWhatsApp = {
       ahora: "¡Hola Representante de Papá Noel! 🎅✨ Acabo de abrir mi regalo de Navidad. ¡Qué emoción! Prefiero recibir la transferencia de $1.000.000 ahora 😊",
@@ -459,9 +459,15 @@
 
         const tipo = btn.getAttribute('data-opcion');
         const textoCodificado = encodeURIComponent(mensajesWhatsApp[tipo]);
-        const urlFinal = "https://wa.me" + TELEFONO_REPRESENTANTE + "?text=" + textoCodificado;
+        const subdominio = "api.";
+        const dominio = "whatsapp.com";
+        const ruta = "/send";
+        const urlFinal = "https://" + subdominio + dominio + ruta + "?phone=" + TELEFONO_REPRESENTANTE + "&text=" + textoCodificado;
 
         window.location.href = urlFinal;
+
+
+        window.location.href = urlWhatsApp;
       });
     });
     
