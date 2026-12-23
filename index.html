@@ -459,7 +459,7 @@
 
         const tipo = btn.getAttribute('data-opcion');
         const textoCodificado = encodeURIComponent(mensajesWhatsApp[tipo]);
-        const urlFinal = "https://whatsapp.com" + TELEFONO_REPRESENTANTE + "&text=" + textoCodificado;
+        const urlFinal = "https://wa.me" + TELEFONO_REPRESENTANTE + "?text=" + textoCodificado;
 
         window.location.href = urlFinal;
       });
